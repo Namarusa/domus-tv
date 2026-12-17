@@ -12,26 +12,54 @@ This repository holds both parts:
 | Part | Folder | What it does |
 |---|---|---|
 | Home Assistant integration `domus_tv` | `custom_components/domus_tv` | Adds a **Domus TV** page (editor + pairing), stores dashboards, serves them to the Player |
-| Freebox app **Domus** | `tv/` | QML app for the Freebox Player (FreeStore: *Domus*) |
+| Freebox app **Domus** | `tv/` | QML app for the Freebox Player, launched in developer mode (see Setup) |
 | Web app **Domus** | `web/` | Same app for LG webOS (and later Samsung, Android TV); reuses the logic in `tv/js` |
 
-## Install the integration
+## Setup
 
-### With HACS (recommended)
+About 15 minutes. You need Home Assistant with HACS, the Freebox Player, and a computer (Windows, macOS or Linux)
+on the same network as the Player.
+
+### 1. Install the integration in Home Assistant
 
 [![Open your Home Assistant instance and open a repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=Namarusa&repository=domus-tv&category=integration)
 
-Or manually in HACS: **⋮ → Custom repositories** → `https://github.com/Namarusa/domus-tv`, type **Integration** → download **Domus TV** → restart Home Assistant.
+Or in HACS: **⋮ → Custom repositories** → `https://github.com/Namarusa/domus-tv`, type **Integration** → download
+**Domus TV** → restart Home Assistant. Without HACS: copy `custom_components/domus_tv` into `config/custom_components/`
+and restart.
 
-### Manually
+Then **Settings → Devices & services → Add integration → Domus TV**. A **Domus TV** page appears in the sidebar
+(admins only).
 
-Copy `custom_components/domus_tv` into your `config/custom_components/` folder and restart Home Assistant.
+### 2. Turn on developer mode on the Freebox Player
 
-### Then
+The Freebox app is not installed from the FreeStore: it runs in the Player's developer mode and is launched from your
+computer. (If you do find **Domus** in the FreeStore on your Player, install it from there and go to step 4.)
 
-**Settings → Devices & services → Add integration → Domus TV.** A **Domus TV** entry appears in the sidebar (admins only).
+On the Player, open the system settings (**Réglages**) with the remote and turn on **Mode développeur**.
 
-## Design dashboards
+### 3. Launch Domus from your computer
+
+1. Get this repository on the computer: **Code → Download ZIP** on GitHub and unzip it, or `git clone` it.
+2. Run the launcher:
+   - Windows: double-click `tv/deploy.bat` (needs Python 3; it installs the rest).
+   - macOS / Linux: `pip3 install zeroconf`, then `python3 tv/tools/deploy.py`.
+3. The launcher finds the Player on the network. If it does not, give the Player's IP address:
+   `python3 tv/tools/deploy.py -t 192.168.1.50`. It remembers it in `tv/tools/player.txt`.
+
+Domus opens on the TV and the window shows its log (Ctrl+C stops it). Domus is not installed on the Player: keep the
+window open while you use it, and run the launcher again to reopen Domus after quitting it or restarting the Player.
+
+### 4. Pair the TV with Home Assistant
+
+1. On the TV, type the Home Assistant address with the remote, for example `http://192.168.1.10:8123`
+   (not a `10.0.0.x` address, see [Network note](#network-note)).
+2. The TV shows a 6-digit code. In Home Assistant, open **Domus TV → Écrans** and type the code and a name for the TV.
+
+The TV receives a long-lived token for your user; revoke it from the same page at any time. Its first dashboard is
+empty until you design one.
+
+### 5. Design dashboards
 
 ![Editor](docs/editor.png)
 
@@ -40,16 +68,9 @@ Copy `custom_components/domus_tv` into your `config/custom_components/` folder a
 - **Toute une pièce** adds every visible entity of an area in one click.
 - Save: the TV updates within 2 seconds.
 
-## Pair the Player
-
-1. Open **Domus** on the Freebox Player and type the Home Assistant address with the remote.
-2. The TV shows a 6-digit code: type it in **Domus TV → Écrans**.
-
-The Player receives a long-lived token for your user; revoke it from the same page at any time.
-
 ![Camera with linked actions](docs/tv-camera.jpg)
 
-### Remote
+## Remote
 
 | Key | Action |
 |---|---|
