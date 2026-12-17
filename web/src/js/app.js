@@ -842,6 +842,9 @@ var Dash = {
             var n = Model.neighbour(this.tiles, this.focusIndex, k);
             if (n >= 0) this.focus(n);
             else if (k === "up") { this.contentY = 0; this.place(0, true); }
+            // Past the first or last column: previous / next dashboard.
+            else if (k === "right") this.switchDash(app.dashIndex + 1, 1);
+            else if (k === "left") this.switchDash(app.dashIndex - 1, -1);
             return;
         }
         if (k === "ok" && !app.layout) { Menu.open(); return; }

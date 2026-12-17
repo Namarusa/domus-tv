@@ -76,6 +76,8 @@ FocusScope {
             var n = Model.neighbour(tiles, focusIndex, dir);
             if (n >= 0) focusIndex = n;
             else if (dir === "up") flick.contentY = 0;
+            // Past the first or last column: previous / next dashboard.
+            else if ((dir === "left" || dir === "right") && dashboards.length > 1) switchDash(dashIndex + (dir === "right" ? 1 : -1));
             return;
         }
         // No dashboard yet (Home Assistant unreachable): OK opens the menu to change the address or retry.

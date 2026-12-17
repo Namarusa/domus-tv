@@ -53,7 +53,7 @@ The Player receives a long-lived token for your user; revoke it from the same pa
 
 | Key | Action |
 |---|---|
-| Arrows | move between tiles |
+| Arrows | move between tiles; ◀ / ▶ past the first or last column opens the previous / next dashboard |
 | OK | main action (toggle, run scene, open camera…) |
 | Info | detail panel: brightness, setpoint, cover position, 24 h graph, linked actions |
 | Menu | dashboards, reload, change address |
@@ -114,5 +114,5 @@ ares-novacom --device tv --getkey   # passphrase shown in the Developer Mode app
 ares-install --device tv web/dist/fr.namarusaja.app.domus_1.2.0_all.ipk
 ```
 
-Remote: arrows + OK, **Back** (twice to quit), **red** = menu, **green** or **Info** = details,
+Remote: arrows + OK (◀ / ▶ past the edge = previous / next dashboard), **Back** (twice to quit), **red** = menu, **green** or **Info** = details,
 **CH+/CH−** or **1–9** = switch dashboard. The Magic Remote pointer works too (hover to select, click to act).
